@@ -1,61 +1,193 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel + Filament Playground
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A modern Laravel 12 application with Filament v4 admin panel for testing and practice purposes.
 
-## About Laravel
+## 🚀 Tech Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+-   **Framework**: Laravel 12 (PHP 8.2+)
+-   **Admin Panel**: Filament v4
+-   **Testing**: Pest PHP (function-based testing)
+-   **Frontend**: Vite + Tailwind CSS 4.0
+-   **Database**: SQLite (development)
+-   **Code Style**: Laravel Pint
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📋 Prerequisites
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+-   PHP 8.2 or higher
+-   Composer
+-   Node.js & npm
+-   Git
 
-## Learning Laravel
+## ⚡ Quick Start
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 1. Clone and Setup
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+```bash
+git clone https://github.com/Khant-Nyar/lara-playground.git
+cd lara-playground
+composer run setup
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2. Start Development
 
-## Laravel Sponsors
+```bash
+# Starts server, queue, logs, and Vite concurrently
+composer run dev
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 3. Access the Application
 
-### Premium Partners
+-   **Main App**: http://localhost:8000
+-   **Admin Panel**: http://localhost:8000/admin
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 🧪 Testing & Practice
 
-## Contributing
+### Running Tests
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+# Run all tests (clears config first)
+composer run test
 
-## Code of Conduct
+# Run specific test files
+php artisan test --filter ExampleTest
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Run tests with coverage
+php artisan test --coverage
+```
 
-## Security Vulnerabilities
+### Test Structure
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+This project uses **Pest PHP** with function-based syntax:
 
-## License
+```php
+// Feature Test Example
+test('user can access homepage', function () {
+    $response = $this->get('/');
+    $response->assertStatus(200);
+});
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+// Unit Test Example
+test('user factory creates valid user', function () {
+    $user = User::factory()->create();
+    expect($user->email)->toContain('@');
+    expect($user->password)->not->toBeEmpty();
+});
+```
+
+### Practice Areas
+
+#### 🎯 Laravel Fundamentals
+
+-   **Models & Relationships**: Practice in `app/Models/`
+-   **Migrations**: Create in `database/migrations/`
+-   **Factories & Seeders**: Use `database/factories/` and `database/seeders/`
+-   **Routes**: Add to `routes/web.php`
+-   **Controllers**: Create in `app/Http/Controllers/`
+
+#### 🎯 Filament Admin Panel
+
+-   **Resources**: Create CRUD interfaces
+-   **Widgets**: Build dashboard components
+-   **Custom Pages**: Add admin functionality
+-   **Forms & Tables**: Practice form building
+
+#### 🎯 Testing Scenarios
+
+-   **Feature Tests**: HTTP requests, authentication, CRUD operations
+-   **Unit Tests**: Model methods, helper functions, calculations
+-   **Database Tests**: Factories, relationships, queries
+-   **Filament Tests**: Admin panel functionality
+
+## 📁 Key Directories
+
+```
+app/
+├── Models/           # Eloquent models
+├── Http/Controllers/ # Controllers (add as needed)
+└── Providers/Filament/ # Filament panel providers
+
+database/
+├── factories/        # Model factories for testing
+├── migrations/       # Database schema
+└── seeders/         # Database seeders
+
+tests/
+├── Feature/         # Integration tests
+└── Unit/           # Unit tests
+
+resources/
+├── views/          # Blade templates
+├── css/           # Stylesheets
+└── js/            # JavaScript
+```
+
+## 🛠️ Development Commands
+
+```bash
+# Database
+php artisan migrate                 # Run migrations
+php artisan migrate:fresh --seed   # Fresh migration with seeding
+php artisan tinker                 # Interactive shell
+
+# Filament
+php artisan make:filament-resource Post    # Create resource
+php artisan make:filament-page Settings    # Create page
+php artisan make:filament-widget StatsWidget # Create widget
+php artisan make:filament-user             # Create admin user
+
+# Code Quality
+./vendor/bin/pint                  # Format code
+php artisan test                   # Run tests
+
+# Assets
+npm run dev                        # Development build
+npm run build                      # Production build
+```
+
+## 🎯 Practice Exercises
+
+### Beginner
+
+1. Create a `Post` model with migration and factory
+2. Add CRUD routes for posts
+3. Write Pest tests for post creation
+4. Create a Filament resource for posts
+
+### Intermediate
+
+1. Add relationships (User -> Posts)
+2. Create custom validation rules
+3. Build API endpoints with tests
+4. Add Filament widgets and custom pages
+
+### Advanced
+
+1. Implement job queues with testing
+2. Add file uploads with S3 integration
+3. Create custom Filament form components
+4. Build comprehensive test suites
+
+## 📚 Learning Resources
+
+-   [Laravel Documentation](https://laravel.com/docs)
+-   [Filament Documentation](https://filamentphp.com/docs)
+-   [Pest PHP Documentation](https://pestphp.com/docs)
+-   [Tailwind CSS v4](https://tailwindcss.com/docs)
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+-   **Database locked**: Delete `database/database.sqlite` and run migrations
+-   **Asset build fails**: Run `npm install` then `npm run build`
+-   **Tests failing**: Run `php artisan config:clear` first
+
+### Getting Help
+
+-   Check the `.github/copilot-instructions.md` for AI coding guidance
+-   Review test examples in `tests/` directory
+-   Use `php artisan tinker` for quick experimentation
+
+## 📄 License
+
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
